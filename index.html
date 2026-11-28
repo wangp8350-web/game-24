@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071d18" />
+    <meta
+      name="description"
+      content="二十四点小游戏：随机发四张牌，用加减乘除和括号凑出 24。支持手机与电脑。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="二十四点 · 四张牌凑出 24" />
+    <meta
+      property="og:description"
+      content="随机发四张牌，用加减乘除和括号凑出 24。手机和电脑都能玩。"
+    />
+    <meta property="og:site_name" content="二十四点" />
+    <meta name="twitter:card" content="summary" />
+    <title>二十四点 · 四张牌凑出 24</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d2c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23e7c879'%3E24%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span>24</span>
+            <i class="brand-pip">♠</i>
+          </div>
+          <div class="brand-copy">
+            <p class="eyebrow">Four cards · One target</p>
+            <h1>二十四点</h1>
+          </div>
+        </div>
+
+        <dl class="scoreboard" aria-label="游戏数据">
+          <div class="stat">
+            <dt>得分</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div class="stat">
+            <dt>连对</dt>
+            <dd id="streak">0</dd>
+          </div>
+          <div class="stat">
+            <dt>最佳</dt>
+            <dd id="best">0</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="game-panel" aria-labelledby="round-title">
+        <span class="panel-watermark panel-watermark--spade" aria-hidden="true">♠</span>
+        <span class="panel-watermark panel-watermark--heart" aria-hidden="true">♥</span>
+
+        <div class="round-head">
+          <div>
+            <p class="kicker">
+              <span id="round-label">第 1 题</span>
+              <span class="kicker-dot" aria-hidden="true"></span>
+              四张牌，一个 24
+            </p>
+            <h2 id="round-title">用这四张牌，<span>凑出 24</span></h2>
+          </div>
+
+          <button class="button button--ghost" id="new-round" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M4 7h11a4 4 0 0 1 4 4v1M7 4 4 7l3 3M20 17H9a4 4 0 0 1-4-4v-1m12 8 3-3-3-3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            换一题
+          </button>
+        </div>
+
+        <div class="cards" id="cards" aria-label="本局四张牌"></div>
+
+        <form class="answer-form" id="answer-form" novalidate>
+          <div class="field-head">
+            <label for="expression">你的算式</label>
+            <span class="field-note">点牌可以快速输入</span>
+          </div>
+
+          <div class="input-wrap" id="input-wrap">
+            <span class="input-prefix" aria-hidden="true">=</span>
+            <input
+              id="expression"
+              name="expression"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="done"
+              placeholder="例如：(13 − 9) × 6 × 1"
+              aria-describedby="rules feedback"
+            />
+            <button class="clear-button" id="clear-button" type="button" aria-label="清空算式">
+              清空
+            </button>
+          </div>
+
+          <div class="form-bottom">
+            <p class="rules" id="rules">
+              每张牌必须且只能用一次 · 支持 <span>+ − × ÷</span> 与括号
+            </p>
+            <button class="button button--primary" id="submit-button" type="submit">
+              <span>验证答案</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M5 12h13M13 6l6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+          <span class="feedback-icon" aria-hidden="true"></span>
+          <div class="feedback-copy">
+            <strong id="feedback-title"></strong>
+            <p id="feedback-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>随机发牌 · 每一手都有解 · 慢慢想，不用赶时间</p>
+        <p class="footer-mark" aria-hidden="true">♣ ♦ ♥ ♠</p>
+      </footer>
+    </main>
+
+    <noscript>
+      <p class="noscript">这个游戏需要启用 JavaScript 才能发牌和验证算式。</p>
+    </noscript>
+
+    <script src="game-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
